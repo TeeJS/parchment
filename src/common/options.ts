@@ -9,17 +9,18 @@ https://github.com/curiousdannii/parchment
 
 */
 
-import {ProviderBasedBrowserDialog, WebGlkOte} from '../upstream/asyncglk/src/index-browser.js'
+import {WebGlkOte} from '../upstream/asyncglk/src/index-browser.js'
 //import GlkOte_GlkApi from '../upstream/glkote/glkapi.js'
 
 import type {ParchmentOptions} from './interface.js'
+import {OpenQuakeDialog} from './oq-dialog.js'
 
 export function get_default_options(): ParchmentOptions {
     return {
         auto_launch: 1,
         // Autoplay by default, unless we're loaded inside an iframe
         autoplay: window.self === window.top,
-        Dialog: new ProviderBasedBrowserDialog(),
+        Dialog: new OpenQuakeDialog(),
         direct_domains: [
             'ifarchive.org',
             'mirror.ifarchive.org',

@@ -164,7 +164,7 @@ const common_options = {
             // Removing the Emscripten ENVIRONMENT_IS_ variables so that the globals defined above will be used instead. Most Node code will be excluded, except that some variables will still be defined
             name: 'EmglkenEnvironmentRemover',
             setup(build) {
-                build.onLoad({filter: /emglken\/build\/[-\w]+.js$/}, async (args) => {
+                build.onLoad({filter: /emglken[\\/]build[\\/][-\w]+\.js$/}, async (args) => {
                     let code = await fs.readFile(args.path, 'utf8')
                     const env_lines = [
                         // Emscripten 3.1.74
