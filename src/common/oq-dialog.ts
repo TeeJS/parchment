@@ -241,7 +241,7 @@ export class OqApiProvider implements BrowseableProvider {
                 const res = await this.api_json(url, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/octet-stream'},
-                    body: bytes,
+                    body: bytes as BodyInit,
                 })
                 if (!res || !res.ok) {
                     throw new Error(res && res.error ? res.error : 'unknown error')
